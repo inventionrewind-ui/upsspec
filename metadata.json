@@ -1,0 +1,6 @@
+{
+  "name": "UPSSpec",
+  "description": "Commercial and server-room Uninterruptible Power Supply (UPS) specification directory with verified data for APC, Eaton, CyberPower, Tripp Lite, and Vertiv rackmount and tower units.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
