@@ -8,6 +8,8 @@ interface QuoteModalProps {
   onClose: () => void;
 }
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgakqnvr';
+
 export const QuoteModal: React.FC<QuoteModalProps> = ({
   isOpen,
   initialModels,
@@ -63,28 +65,42 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
+      const modelsSummary =
+        modelsList.length > 0 ? modelsList.join(', ') : 'General Server-Room Sizing';
+      const generatedRef = `RFQ-${Date.now().toString(36).toUpperCase()}`;
 
-      const response = await fetch('/api/inquiries', {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({
+          _subject: `UPSSpec Quote Inquiry: ${company.trim()} — ${modelsSummary}`,
+          referenceId: generatedRef,
           name: name.trim(),
           email: email.trim(),
           company: company.trim(),
-          phone: phone.trim() || undefined,
+          phone: phone.trim() || 'Not provided',
           quantity: Number(quantity) || 1,
           timeline,
-          models: modelsList.length > 0 ? modelsList : ['General Server-Room Sizing'],
-          notes: notes.trim() || undefined,
+          models: modelsSummary,
+          notes: notes.trim() || 'None provided',
+          sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
       if (!response.ok) {
-        throw new Error(data.error || 'Unable to submit quote inquiry.');
+        const formspreeError =
+          data && Array.isArray(data.errors) && data.errors.length > 0
+            ? data.errors.map((errItem: { message?: string }) => errItem.message).filter(Boolean).join(', ')
+            : null;
+        throw new Error(formspreeError || 'Unable to submit quote inquiry. Please try again.');
       }
 
-      setReferenceId(data.referenceId || 'RFQ-SUBMITTED');
+      setNotes('');
+      setReferenceId(generatedRef);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Network error submitting inquiry.');
     } finally {
