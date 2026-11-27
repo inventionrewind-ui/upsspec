@@ -1,3 +1,4 @@
+import { BLOG_POSTS, type BlogPostMeta } from '../data/blogPosts.ts';
 import { UPS_MODELS } from '../data/upsModels.ts';
 import type { UpsModel } from '../types/ups.ts';
 
@@ -97,13 +98,59 @@ export function getSitemapSeo(): SeoPayload {
   return {
     title: 'XML Sitemap & Crawlable Model Index – UPSSpec',
     description:
-      'Complete XML sitemap structure and crawlable index of all 58 verified commercial and server-room UPS specification pages on UPSSpec.',
+      'Complete XML sitemap structure and crawlable index of all verified commercial and server-room UPS specification pages and guides on UPSSpec.',
     canonicalPath: '/sitemap',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
       name: 'UPSSpec XML Sitemap',
       url: `${SITE_ORIGIN}/sitemap`,
+    },
+  };
+}
+
+export function getBlogIndexSeo(): SeoPayload {
+  return {
+    title: 'Server-Room UPS Blog & Technical Guides – UPSSpec',
+    description:
+      'In-depth server-room UPS comparisons, topology analyses, and rack sizing guides grounded in verified commercial UPS specifications.',
+    canonicalPath: '/blog',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: 'UPSSpec Engineering Blog',
+      url: `${SITE_ORIGIN}/blog`,
+      description:
+        'Technical guides and side-by-side comparisons for commercial and server-room Uninterruptible Power Supplies.',
+    },
+  };
+}
+
+export function getBlogArticleSeo(post: BlogPostMeta): SeoPayload {
+  return {
+    title: `${post.title} – UPSSpec`,
+    description: post.description,
+    canonicalPath: `/blog/${post.slug}`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: post.title,
+      description: post.description,
+      datePublished: post.publishedAt,
+      dateModified: post.publishedAt,
+      author: {
+        '@type': 'Organization',
+        name: post.author,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'UPSSpec',
+        url: `${SITE_ORIGIN}/`,
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `${SITE_ORIGIN}/blog/${post.slug}`,
+      },
     },
   };
 }
@@ -163,10 +210,18 @@ export function generateSitemapXml(
 ): string {
   const origin = baseUrl.replace(/\/+$/, '');
   const staticUrls = [
-    { loc: `${origin}/`, changefreq: 'weekly', priority: '1.0', lastmod: '2026-11-18' },
-    { loc: `${origin}/compare`, changefreq: 'weekly', priority: '0.8', lastmod: '2026-11-18' },
+    { loc: `${origin}/`, changefreq: 'weekly', priority: '1.0', lastmod: '2026-11-27' },
+    { loc: `${origin}/compare`, changefreq: 'weekly', priority: '0.8', lastmod: '2026-11-27' },
+    { loc: `${origin}/blog`, changefreq: 'weekly', priority: '0.8', lastmod: '2026-11-27' },
     { loc: `${origin}/methodology`, changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-10' },
   ];
+
+  const blogUrls = BLOG_POSTS.map((post) => ({
+    loc: `${origin}/blog/${post.slug}`,
+    changefreq: 'monthly',
+    priority: '0.8',
+    lastmod: post.publishedAt,
+  }));
 
   const modelUrls = models.map((m) => ({
     loc: `${origin}/ups/${m.slug}`,
@@ -175,7 +230,7 @@ export function generateSitemapXml(
     lastmod: m.lastVerified,
   }));
 
-  const entries = [...staticUrls, ...modelUrls]
+  const entries = [...staticUrls, ...blogUrls, ...modelUrls]
     .map(
       (u) => `  <url>
     <loc>${escapeXml(u.loc)}</loc>

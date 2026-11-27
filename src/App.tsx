@@ -6,6 +6,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
+import { BlogArticleView, BlogIndexView } from './components/BlogView.tsx';
 import { CatalogTable } from './components/CatalogTable.tsx';
 import { CompareView } from './components/CompareView.tsx';
 import { FilterSidebar, matchesCapacityTier } from './components/FilterSidebar.tsx';
@@ -15,10 +16,13 @@ import { MethodologyView } from './components/MethodologyView.tsx';
 import { ModelDetailView } from './components/ModelDetailView.tsx';
 import { QuoteModal } from './components/QuoteModal.tsx';
 import { SitemapView } from './components/SitemapView.tsx';
+import { BLOG_POSTS } from './data/blogPosts.ts';
 import { UPS_MODELS } from './data/upsModels.ts';
 import type { FilterState, SortDirection, SortField, UpsModel } from './types/ups.ts';
 import {
   applyRouteSeo,
+  getBlogArticleSeo,
+  getBlogIndexSeo,
   getCompareSeo,
   getDirectorySeo,
   getMethodologySeo,
@@ -129,10 +133,20 @@ export default function App() {
     return models.find((m) => m.slug === slug) || null;
   }, [currentPath, models]);
 
+  const matchedBlogPost = useMemo(() => {
+    if (!currentPath.startsWith('/blog/')) return null;
+    const slug = currentPath.replace(/^\/blog\//, '').replace(/\/+$/, '');
+    return BLOG_POSTS.find((p) => p.slug === slug) || null;
+  }, [currentPath]);
+
   // Apply dynamic SEO title, meta description, canonical, and JSON-LD
   useEffect(() => {
     if (currentPath === '/compare') {
       applyRouteSeo(getCompareSeo(compareIds.length));
+    } else if (currentPath === '/blog') {
+      applyRouteSeo(getBlogIndexSeo());
+    } else if (matchedBlogPost) {
+      applyRouteSeo(getBlogArticleSeo(matchedBlogPost));
     } else if (currentPath === '/methodology') {
       applyRouteSeo(getMethodologySeo());
     } else if (currentPath === '/sitemap') {
@@ -142,7 +156,7 @@ export default function App() {
     } else {
       applyRouteSeo(getDirectorySeo(models.length));
     }
-  }, [currentPath, matchedModel, compareIds.length, models.length]);
+  }, [currentPath, matchedModel, matchedBlogPost, compareIds.length, models.length]);
 
   const activeFilterCount =
     filters.brands.length +
@@ -295,6 +309,44 @@ export default function App() {
           onNavigate={navigate}
           onOpenQuote={openQuoteModal}
         />
+      );
+    }
+
+    if (currentPath === '/blog') {
+      return (
+        <BlogIndexView
+          onNavigate={navigate}
+          onOpenQuote={openQuoteModal}
+        />
+      );
+    }
+
+    if (currentPath.startsWith('/blog/')) {
+      if (matchedBlogPost) {
+        return (
+          <BlogArticleView
+            post={matchedBlogPost}
+            allModels={models}
+            onNavigate={navigate}
+            onSetCompareIds={setCompareIds}
+            onOpenQuote={openQuoteModal}
+          />
+        );
+      }
+      return (
+        <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-16 text-center">
+          <h1 className="text-2xl font-bold text-slate-900">Article Not Found</h1>
+          <p className="text-sm text-slate-600 mt-2">
+            The requested engineering guide could not be found.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/blog')}
+            className="mt-5 px-4 py-2 text-sm font-medium text-white bg-sky-700 hover:bg-sky-800 rounded-md cursor-pointer"
+          >
+            Return to Blog
+          </button>
+        </div>
       );
     }
 

@@ -43,6 +43,13 @@ export const Footer: React.FC<FooterProps> = ({
               Compare Models
             </a>
             <a
+              href="/blog"
+              onClick={(e) => handleNav(e, '/blog')}
+              className="hover:text-slate-900 whitespace-nowrap"
+            >
+              Blog &amp; Guides
+            </a>
+            <a
               href="/methodology"
               onClick={(e) => handleNav(e, '/methodology')}
               className="hover:text-slate-900 whitespace-nowrap"

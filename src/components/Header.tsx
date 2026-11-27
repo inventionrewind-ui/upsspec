@@ -15,6 +15,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const isDirectory = currentPath === '/' || currentPath.startsWith('/ups/');
   const isCompare = currentPath === '/compare';
+  const isBlog = currentPath === '/blog' || currentPath.startsWith('/blog/');
   const isMethodology = currentPath === '/methodology';
   const isSitemap = currentPath === '/sitemap';
 
@@ -59,6 +60,17 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             Compare ({compareCount})
+          </a>
+          <a
+            href="/blog"
+            onClick={(e) => handleNavClick(e, '/blog')}
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+              isBlog
+                ? 'text-slate-900 border-sky-700'
+                : 'border-transparent hover:text-slate-900 hover:border-slate-300'
+            }`}
+          >
+            Blog
           </a>
           <a
             href="/methodology"
@@ -115,6 +127,15 @@ export const Header: React.FC<HeaderProps> = ({
           }`}
         >
           Compare ({compareCount})
+        </a>
+        <a
+          href="/blog"
+          onClick={(e) => handleNavClick(e, '/blog')}
+          className={`whitespace-nowrap shrink-0 ${
+            isBlog ? 'text-sky-700 font-semibold' : ''
+          }`}
+        >
+          Blog
         </a>
         <a
           href="/methodology"

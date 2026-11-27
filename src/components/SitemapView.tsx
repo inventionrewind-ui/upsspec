@@ -54,7 +54,7 @@ export const SitemapView: React.FC<SitemapViewProps> = ({ allModels, onNavigate 
             XML Sitemap & Crawlable Model Index
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            Canonical sitemap structure for <span className="font-mono text-slate-900">upsspec.com</span> indexing {allModels.length + 3} URLs across core directory views and individual UPS specification pages.
+            Canonical sitemap structure for <span className="font-mono text-slate-900">upsspec.com</span> indexing {allModels.length + 5} URLs across core directory views, engineering guides, and individual UPS specification pages.
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export const SitemapView: React.FC<SitemapViewProps> = ({ allModels, onNavigate 
             Generated Sitemap XML Structure (/sitemap.xml)
           </h2>
           <span className="text-xs font-mono tabular-nums text-slate-500">
-            {allModels.length + 3} &lt;url&gt; entries
+            {allModels.length + 5} &lt;url&gt; entries
           </span>
         </div>
         <pre className="p-4 bg-slate-950 text-slate-100 rounded-lg text-xs font-mono overflow-x-auto max-h-80 overflow-y-auto leading-relaxed">
