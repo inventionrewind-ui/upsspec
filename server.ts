@@ -183,6 +183,9 @@ async function startServer() {
     }
   });
 
+  const publicDir = path.resolve(__dirname, 'public');
+  app.use(express.static(publicDir));
+
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
