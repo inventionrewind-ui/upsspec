@@ -13,6 +13,58 @@ export interface BlogPostMeta {
 
 export const BLOG_POSTS: BlogPostMeta[] = [
   {
+    slug: 'how-to-size-a-server-room-ups',
+    title: 'How to Size a Server Room UPS: Calculating kVA, Watts, and Runtime Buffer',
+    description:
+      'Step-by-step guide to sizing a server room UPS using real wattage, active PFC power factor, NEMA branch circuit limits (5-15P, 5-20P, L5-30P, L6-30P), and runtime buffers.',
+    category: 'Sizing & Engineering',
+    publishedAt: '2026-12-03',
+    readTime: '5 min read',
+    author: 'UPSSpec Editorial Engineering',
+    authorRole: 'Power Systems Architecture Team',
+    featuredModelIds: [
+      'apc-smt1500rm2uc',
+      'cp-pr1500rt2u',
+      'eaton-5px2000rtg2',
+      'apc-srt3000rmxla',
+      'tl-smart3000rm2u',
+      'apc-srtl5krmxlt',
+    ],
+    comparePresetIds: [
+      'cp-pr1500rt2u',
+      'eaton-5px2000rtg2',
+      'apc-srt3000rmxla',
+      'apc-srtl5krmxlt',
+    ],
+  },
+  {
+    slug: 'cyberpower-vs-tripp-lite-it-closets',
+    title: 'CyberPower vs. Tripp Lite: Which Commercial UPS Brand Offers Better Value for IT Closets?',
+    description:
+      'Data-driven comparison of CyberPower Smart App and Tripp Lite SmartPro/SmartOnline rackmount UPS models across power factor, shallow rack depth, outlets, and Lithium-Ion options.',
+    category: 'Brand Comparison',
+    publishedAt: '2026-12-03',
+    readTime: '5 min read',
+    author: 'UPSSpec Editorial Engineering',
+    authorRole: 'Power Systems Architecture Team',
+    featuredModelIds: [
+      'cp-pr750rt1u',
+      'tl-smart1000rm1u',
+      'cp-pr1500rt2u',
+      'tl-smart1500rm2u',
+      'cp-pr1500rt2uli',
+      'tl-smart1500rm2u-li',
+      'cp-ol1500rt2u',
+      'tl-su1500rtxl2ua',
+    ],
+    comparePresetIds: [
+      'cp-pr1500rt2u',
+      'tl-smart1500rm2u',
+      'cp-pr1500rt2uli',
+      'tl-smart1500rm2u-li',
+    ],
+  },
+  {
     slug: 'line-interactive-vs-online-double-conversion-ups',
     title: 'Line-Interactive vs. Online Double-Conversion UPS: Which Do You Actually Need?',
     description:

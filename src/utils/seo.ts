@@ -210,9 +210,9 @@ export function generateSitemapXml(
 ): string {
   const origin = baseUrl.replace(/\/+$/, '');
   const staticUrls = [
-    { loc: `${origin}/`, changefreq: 'weekly', priority: '1.0', lastmod: '2026-12-02' },
-    { loc: `${origin}/compare`, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-02' },
-    { loc: `${origin}/blog`, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-02' },
+    { loc: `${origin}/`, changefreq: 'weekly', priority: '1.0', lastmod: '2026-12-03' },
+    { loc: `${origin}/compare`, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-03' },
+    { loc: `${origin}/blog`, changefreq: 'weekly', priority: '0.8', lastmod: '2026-12-03' },
     { loc: `${origin}/methodology`, changefreq: 'monthly', priority: '0.6', lastmod: '2026-11-10' },
   ];
 

@@ -147,6 +147,248 @@ export const BlogArticleView: React.FC<BlogArticleViewProps> = ({
   );
 
   const renderArticleBody = () => {
+    if (post.slug === 'how-to-size-a-server-room-ups') {
+      return (
+        <div className="mt-8 space-y-8 text-[15px] sm:text-base text-slate-700 leading-[1.75]">
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Step 1: Inventory Real Wattage Instead of Nameplate Amps
+            </h2>
+            <p>
+              The most common sizing mistake in IT deployments is calculating UPS load from the maximum current printed on a server power supply bezel. A 2U compute node with dual 800W redundant power supplies rarely draws 1,600W in production; under normal virtualization workloads, real draw typically sits between 280W and 450W. Sizing strictly from PSU nameplate maximums forces unnecessary step-ups into expensive 208V hardwired hardware, while guessing too low risks an immediate overload trip when hypervisors reboot simultaneously.
+            </p>
+            <p className="mt-4">
+              Start by capturing actual steady-state and boot-peak wattage using an intelligent metered rack PDU, IPMI/iDRAC/iLO telemetry, or a clamp meter. Add every device that must stay online during a utility outage: core switches, firewalls, fiber ONTs, NAS/SAN enclosures, and management consoles. For PoE access switches in IDF closets, include the active PoE budget allocated to wireless access points, IP phones, and security cameras—not just switch chassis idle draw.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Step 2: Calculate VA and Real Watts Using Power Factor
+            </h2>
+            <p>
+              Every commercial UPS carries two capacity ratings: <strong>Apparent Power (VA)</strong> and <strong>Real Power (Watts)</strong>. Neither limit can be exceeded safely. Modern servers with active Power Factor Correction (PFC) power supplies operate near a 0.95 to 0.99 power factor, meaning their VA draw and Watt draw are nearly identical. However, not all UPS models share the same output power factor.
+            </p>
+            <p className="mt-4">
+              Compare two popular 1500VA 2U units in our catalog: the{' '}
+              {renderModelLink('apc-smart-ups-smt1500rm2uc', 'APC Smart-UPS SMT1500RM2UC')} is rated at <strong>1500 VA / 1000 W</strong> (0.67 power factor), whereas the{' '}
+              {renderModelLink('cyberpower-pr1500rt2u-nextgen', 'CyberPower PR1500RT2U')} delivers <strong>1500 VA / 1500 W</strong> (1.0 unity power factor). If your rack draws 1,150W of real server power, the APC 1500VA unit is already overloaded by 15% even though apparent VA looks fine on paper. Always size primarily to <strong>Watts</strong> first, then confirm your load remains below the unit&rsquo;s VA ceiling.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Step 3: Match Wall Receptacles and NEC Branch Circuit Limits
+            </h2>
+            <p>
+              Before selecting a 2200VA, 3000VA, or 5000VA chassis, verify the electrical circuit feeding the rack. Under North American NEC continuous-load rules (80% derating), a 120V circuit imposes hard wattage ceilings regardless of battery capacity:
+            </p>
+            <ul className="mt-3 space-y-2.5 list-disc pl-5">
+              <li>
+                <strong>120V 15A Circuit (NEMA 5-15P):</strong> Capped at <strong>1,440W</strong> continuous load. Supports 500VA–1500VA units such as the {renderModelLink('eaton-5px-g2-1500va-rt2u', 'Eaton 5PX1500RTG2')} (1440VA / 1440W) or {renderModelLink('cyberpower-pr1500rt2u-nextgen', 'CyberPower PR1500RT2U')}.
+              </li>
+              <li>
+                <strong>120V 20A Circuit (NEMA 5-20P):</strong> Capped at <strong>1,920W</strong> continuous load. Fits 2000VA–2200VA models like the {renderModelLink('eaton-5px-g2-2000va-rt2u', 'Eaton 5PX2000RTG2')} (1950VA / 1950W).
+              </li>
+              <li>
+                <strong>120V 30A Locking Circuit (NEMA L5-30P):</strong> Capped at <strong>2,880W</strong> continuous load. Standard for 3000VA units including the {renderModelLink('apc-smart-ups-srt3000rmxla', 'APC SRT3000RMXLA')} (2700W) and {renderModelLink('tripp-lite-smart3000rm2u', 'Tripp Lite SMART3000RM2U')} (2880W).
+              </li>
+              <li>
+                <strong>208V 30A Locking or Hardwired (NEMA L6-30P):</strong> Delivers up to <strong>4,992W</strong> continuous load, unlocking 5kVA–6kVA platforms such as the 2U Lithium-Ion {renderModelLink('apc-smart-ups-ultra-srtl5krmxlt', 'APC Smart-UPS Ultra SRTL5KRM2UT')} (5000VA / 5000W).
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Step 4: Apply Growth Headroom and Runtime Buffers
+            </h2>
+            <p>
+              Target a steady-state UPS load between <strong>50% and 75%</strong> of the unit&rsquo;s rated Watt capacity. Leaving a 25%–30% capacity buffer accommodates future switch upgrades, server boot-inrush spikes, and battery aging while keeping inverter efficiency in its optimal curve. If you run dual A/B redundant power feeds across two separate UPS units, remember that each individual UPS must be able to carry <strong>100% of the rack load</strong> (staying under 50% load per side during normal A+B operation) so a single UPS failure or maintenance bypass does not overload the surviving feed.
+            </p>
+            <p className="mt-4">
+              For runtime, remember that battery hold-up time drops nonlinearly as load rises. In our database, the APC SRT3000RMXLA provides <strong>11.8 minutes at 50% load (1,350W)</strong> but drops to <strong>4.0 minutes at 100% load (2,700W)</strong>. Size internal batteries for at least 10–15 minutes of buffer to absorb brief utility transients or complete graceful VMware/Hyper-V shutdown scripts. If your site relies on a standby generator or requires 30+ minutes of runtime, select an expandable chassis supporting External Battery Modules (such as Eaton 9PX, APC SRT, or CyberPower OL models).
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Reference Sizing Matrix Across Verified UPSSpec Models
+            </h2>
+            <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[740px] text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
+                      <th className="py-3 px-4">Model / SKU</th>
+                      <th className="py-3 px-3">Input Plug</th>
+                      <th className="py-3 px-3 text-right">VA / Watts</th>
+                      <th className="py-3 px-3 text-right">Target 70% Load</th>
+                      <th className="py-3 px-4 text-right">50% / 100% Runtime</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {comparedModels.map((m) => (
+                      <tr key={m.id} className="hover:bg-slate-50/80">
+                        <td className="py-3 px-4">
+                          <a
+                            href={`/ups/${m.slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate(`/ups/${m.slug}`);
+                            }}
+                            className="font-semibold text-sky-700 hover:text-sky-900 hover:underline block"
+                          >
+                            {m.sku}
+                          </a>
+                          <span className="text-xs text-slate-500">{m.brand} · {m.rackHeightLabel}</span>
+                        </td>
+                        <td className="py-3 px-3 font-mono tabular-nums text-xs text-slate-700">
+                          {m.inputVoltage} · {m.inputPlugType}
+                        </td>
+                        <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-900">
+                          {m.capacityVA.toLocaleString()} VA / {m.capacityWatts.toLocaleString()} W
+                        </td>
+                        <td className="py-3 px-3 text-right font-mono tabular-nums text-xs text-slate-700">
+                          {Math.round(m.capacityWatts * 0.7).toLocaleString()} W
+                        </td>
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-700">
+                          {m.runtimeHalfLoadMin}m / {m.runtimeFullLoadMin}m
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      );
+    }
+
+    if (post.slug === 'cyberpower-vs-tripp-lite-it-closets') {
+      return (
+        <div className="mt-8 space-y-8 text-[15px] sm:text-base text-slate-700 leading-[1.75]">
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Brand Positioning: Cost Efficiency vs. Industrial Heritage
+            </h2>
+            <p>
+              When outfitting branch-office IDF wiring closets, PoE switch stacks, and mid-tier edge racks, IT managers frequently weigh <strong>CyberPower</strong> against <strong>Tripp Lite</strong> (now part of Eaton) as cost-effective alternatives to APC and Eaton 9PX flagship lines. Across the 22 CyberPower and Tripp Lite models tracked in our UPSSpec database, both brands cover the exact same 1U, 2U, and 208V 3U–6U commercial tiers—yet they optimize for noticeably different closet constraints.
+            </p>
+            <p className="mt-4">
+              <strong>CyberPower</strong> has earned widespread adoption in multi-site retail and SMB deployments by pushing unity power factor (1.0 PF) and high-efficiency GreenPower architecture down into value-tier line-interactive racks, paired with low-cost SNMP management (RMCARD205). <strong>Tripp Lite</strong>—backed by Eaton&rsquo;s commercial service infrastructure—leans into ruggedized short-depth chassis engineering, granular controllable load banks, and broad two-post telco rack compatibility.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Power Factor, Efficiency, and Outlet Flexibility
+            </h2>
+            <p>
+              In the bread-and-butter 1500VA 2U closet category, CyberPower holds an edge in pure real-watt capacity and efficiency. The{' '}
+              {renderModelLink('cyberpower-pr1500rt2u-nextgen', 'CyberPower PR1500RT2U')} delivers a full <strong>1500 VA / 1500 W</strong> (1.0 unity power factor) with <strong>98.2% GreenPower efficiency</strong>, toolless front battery access, and support for external battery expansion. Its direct rival, the{' '}
+              {renderModelLink('tripp-lite-smart1500rm2u', 'Tripp Lite SMART1500RM2U')}, delivers <strong>1500 VA / 1350 W</strong> (0.90 PF) at 96.5% efficiency without external battery pack support. That extra 150W of headroom on CyberPower matters when a closet carries high-wattage PoE++ switches driving Wi-Fi 7 access points.
+            </p>
+            <p className="mt-4">
+              At 3000VA 120V, the margin narrows: the{' '}
+              {renderModelLink('cyberpower-pr3000rt2u', 'CyberPower PR3000RT2U')} outputs 3000VA / 3000W (98.5% efficiency), while the{' '}
+              {renderModelLink('tripp-lite-smart3000rm2u', 'Tripp Lite SMART3000RM2U')} outputs 3000VA / 2880W (0.96 PF, 97.5% efficiency)—matching the maximum 2,880W continuous ceiling of a 30A NEMA L5-30P circuit anyway. Where Tripp Lite shines is outlet bank segmentation: models like the SMART1000RM1U (2 banks) and SMART2200RM2U (3 banks) let administrators remotely power-cycle hung routers or shed non-critical loads cleanly via WEBCARDLX.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Chassis Depth and Shallow Telco Closet Fit
+            </h2>
+            <p>
+              IT closets are notorious for tight wall-mounted enclosures and two-post open relay racks where depth—not rack U height—is the limiting constraint. Here, Tripp Lite holds a decisive mechanical advantage in 1500VA deployments. Both the VRLA{' '}
+              {renderModelLink('tripp-lite-smart1500rm2u', 'SMART1500RM2U')} and the Lithium-Ion{' '}
+              {renderModelLink('tripp-lite-smart1500rm2uli-lithium', 'SMART1500RM2UL')} measure just <strong>13.5 inches deep</strong>, fitting comfortably inside 16-inch wall cabinets with room left behind for NEMA 5-15P cord bends. By comparison, the CyberPower PR1500RT2U requires <strong>17.0 inches</strong> of depth (16.0 inches on the earlier PR1500LCDRT2U), which can interfere with rear door closure in shallow wall boxes.
+            </p>
+            <p className="mt-4">
+              In ultra-compact 1U spaces, CyberPower counters with the{' '}
+              {renderModelLink('cyberpower-pr750rt1u-1u', 'PR750RT1U')} at 15.3 inches deep and 28.4 lbs (750VA / 600W), while Tripp Lite offers the 1000VA{' '}
+              {renderModelLink('tripp-lite-smart1000rm1u', 'SMART1000RM1U')} (1000VA / 800W) at 16.8 inches deep and 32.0 lbs.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Lithium-Ion Value and Online Double-Conversion Options
+            </h2>
+            <p>
+              Both manufacturers now offer compelling Lithium-Ion 1500VA 2U closet units that eliminate 3-year VRLA swaps. The{' '}
+              {renderModelLink('cyberpower-pr1500rt2uli-lithium', 'CyberPower PR1500RT2ULi')} delivers full 1500W output at 39.2 lbs with LiFePO4 cells rated for 2,000+ cycles and rapid 2.5-hour recharge. Meanwhile, the{' '}
+              {renderModelLink('tripp-lite-smart1500rm2uli-lithium', 'Tripp Lite SMART1500RM2UL')} weighs an even lighter <strong>28.6 lbs</strong> (over 10 lbs lighter than CyberPower), maintains its 13.5-inch shallow depth, and delivers <strong>17.5 minutes at 50% load / 6.5 minutes at 100% load</strong> (versus 16.0 / 6.2 minutes on CyberPower).
+            </p>
+            <p className="mt-4">
+              If your closet requires 0ms Online Double-Conversion protection, note that CyberPower&rsquo;s{' '}
+              {renderModelLink('cyberpower-ol1500rt2u-online', 'OL1500RT2U')} ships with an <strong>SNMP/Web network card pre-installed</strong> out of the box (91.0% online efficiency, 16.9&quot; depth), whereas the{' '}
+              {renderModelLink('tripp-lite-smartonline-su1500rtxl2ua', 'Tripp Lite SU1500RTXL2UA')} requires purchasing the WEBCARDLX card separately—giving CyberPower an immediate total-package price advantage when remote SNMP monitoring is mandatory across dozens of closets.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-3">
+              Side-by-Side Spec Comparison: CyberPower vs. Tripp Lite
+            </h2>
+            <div className="border border-slate-200 rounded-lg overflow-hidden bg-white">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[760px] text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
+                      <th className="py-3 px-4">Model / SKU</th>
+                      <th className="py-3 px-3">Topology</th>
+                      <th className="py-3 px-3 text-right">VA / Watts</th>
+                      <th className="py-3 px-3">Rack / Depth</th>
+                      <th className="py-3 px-3">Battery / Weight</th>
+                      <th className="py-3 px-4 text-right">50% / 100% Runtime</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {comparedModels.map((m) => (
+                      <tr key={m.id} className="hover:bg-slate-50/80">
+                        <td className="py-3 px-4">
+                          <a
+                            href={`/ups/${m.slug}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onNavigate(`/ups/${m.slug}`);
+                            }}
+                            className="font-semibold text-sky-700 hover:text-sky-900 hover:underline block"
+                          >
+                            {m.sku}
+                          </a>
+                          <span className="text-xs text-slate-500">{m.brand}</span>
+                        </td>
+                        <td className="py-3 px-3 text-xs text-slate-700">{m.topology}</td>
+                        <td className="py-3 px-3 text-right font-mono tabular-nums text-slate-900">
+                          {m.capacityVA.toLocaleString()} VA / {m.capacityWatts.toLocaleString()} W
+                        </td>
+                        <td className="py-3 px-3 font-mono tabular-nums text-xs text-slate-700">
+                          {m.rackHeightLabel} · {m.depthInches}&quot; D
+                        </td>
+                        <td className="py-3 px-3 text-xs text-slate-700">
+                          <span className={m.batteryType === 'Lithium-Ion' ? 'font-semibold text-sky-800' : ''}>
+                            {m.batteryType}
+                          </span>{' '}
+                          · <span className="font-mono tabular-nums">{m.weightLbs} lbs</span>
+                        </td>
+                        <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-700">
+                          {m.runtimeHalfLoadMin}m / {m.runtimeFullLoadMin}m
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      );
+    }
+
     if (post.slug === 'line-interactive-vs-online-double-conversion-ups') {
       return (
         <div className="mt-8 space-y-8 text-[15px] sm:text-base text-slate-700 leading-[1.75]">
