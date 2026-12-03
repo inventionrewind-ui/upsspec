@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Check, Copy, ExternalLink } from 'lucide-react';
+import { BLOG_POSTS } from '../data/blogPosts.ts';
 import type { UpsBrand, UpsModel } from '../types/ups.ts';
 import { generateSitemapXml, SITE_ORIGIN } from '../utils/seo.ts';
 
@@ -18,6 +19,8 @@ const BRAND_ORDER: UpsBrand[] = [
 
 export const SitemapView: React.FC<SitemapViewProps> = ({ allModels, onNavigate }) => {
   const [copied, setCopied] = useState(false);
+
+  const totalSitemapUrls = 4 + BLOG_POSTS.length + allModels.length;
 
   const xmlPreview = useMemo(
     () => generateSitemapXml(SITE_ORIGIN, allModels),
@@ -54,7 +57,7 @@ export const SitemapView: React.FC<SitemapViewProps> = ({ allModels, onNavigate 
             XML Sitemap & Crawlable Model Index
           </h1>
           <p className="mt-2 text-sm text-slate-600">
-            Canonical sitemap structure for <span className="font-mono text-slate-900">upsspec.com</span> indexing {allModels.length + 5} URLs across core directory views, engineering guides, and individual UPS specification pages.
+            Canonical sitemap structure for <span className="font-mono text-slate-900">upsspec.com</span> indexing {totalSitemapUrls} URLs across core directory views, engineering guides, and individual UPS specification pages.
           </p>
         </div>
 
@@ -86,7 +89,7 @@ export const SitemapView: React.FC<SitemapViewProps> = ({ allModels, onNavigate 
             Generated Sitemap XML Structure (/sitemap.xml)
           </h2>
           <span className="text-xs font-mono tabular-nums text-slate-500">
-            {allModels.length + 5} &lt;url&gt; entries
+            {totalSitemapUrls} &lt;url&gt; entries
           </span>
         </div>
         <pre className="p-4 bg-slate-950 text-slate-100 rounded-lg text-xs font-mono overflow-x-auto max-h-80 overflow-y-auto leading-relaxed">
@@ -94,8 +97,36 @@ export const SitemapView: React.FC<SitemapViewProps> = ({ allModels, onNavigate 
         </pre>
       </section>
 
-      {/* Human-Readable Crawlable Directory Index */}
+      {/* Blog & Engineering Guides Index */}
       <section className="mt-10">
+        <h2 className="text-base font-semibold text-slate-900 mb-3">
+          Engineering Guides &amp; Blog Articles
+        </h2>
+        <div className="border border-slate-200 rounded-lg p-5 bg-white">
+          <ul className="space-y-2.5 text-xs sm:text-sm">
+            {BLOG_POSTS.map((post) => (
+              <li key={post.slug} className="flex items-baseline justify-between gap-4">
+                <a
+                  href={`/blog/${post.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/blog/${post.slug}`);
+                  }}
+                  className="text-sky-700 hover:text-sky-900 hover:underline font-medium"
+                >
+                  {post.title}
+                </a>
+                <span className="font-mono tabular-nums text-xs text-slate-500 shrink-0">
+                  {post.publishedAt}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Human-Readable Crawlable Directory Index */}
+      <section className="mt-8">
         <h2 className="text-base font-semibold text-slate-900 mb-4">
           All Verified Specification Pages by Manufacturer
         </h2>
