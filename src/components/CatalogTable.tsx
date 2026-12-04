@@ -65,53 +65,53 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({
 
   return (
     <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[980px] table-fixed border-collapse text-left">
+      <div className="overflow-x-auto overscroll-x-contain scroll-smooth">
+        <table className="w-full min-w-[860px] table-fixed border-collapse text-left">
           <thead>
             <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
-              <th className="w-[46px] py-3 pl-4 pr-2 text-center">
+              <th className="w-[4.5%] py-2.5 pl-3 pr-1.5 text-center">
                 <span className="sr-only">Compare</span>
                 Cmp
               </th>
-              <th className="w-[240px] py-3 px-3">
+              <th className="w-[20.5%] py-2.5 px-2">
                 <button
                   type="button"
                   onClick={() => onSort('modelName')}
-                  className="inline-flex items-center gap-1.5 hover:text-slate-900 cursor-pointer"
+                  className="inline-flex items-center gap-1 hover:text-slate-900 cursor-pointer"
                 >
-                  <span>Model & Brand</span>
+                  <span>Model</span>
                   {renderSortIcon('modelName')}
                 </button>
               </th>
-              <th className="w-[155px] py-3 px-3">Topology</th>
-              <th className="w-[115px] py-3 px-3 text-right">
+              <th className="w-[13%] py-2.5 px-2">Topology</th>
+              <th className="w-[10.5%] py-2.5 px-2 text-right">
                 <button
                   type="button"
                   onClick={() => onSort('capacityVA')}
-                  className="inline-flex items-center justify-end gap-1.5 hover:text-slate-900 cursor-pointer ml-auto"
+                  className="inline-flex items-center justify-end gap-1 hover:text-slate-900 cursor-pointer ml-auto"
                 >
                   <span>VA / Watts</span>
                   {renderSortIcon('capacityVA')}
                 </button>
               </th>
-              <th className="w-[95px] py-3 px-3">
+              <th className="w-[7.5%] py-2.5 px-2">
                 <button
                   type="button"
                   onClick={() => onSort('formFactor')}
-                  className="inline-flex items-center gap-1.5 hover:text-slate-900 cursor-pointer"
+                  className="inline-flex items-center gap-1 hover:text-slate-900 cursor-pointer"
                 >
                   <span>Rack</span>
                   {renderSortIcon('formFactor')}
                 </button>
               </th>
-              <th className="w-[140px] py-3 px-3">Input / Plug</th>
-              <th className="w-[175px] py-3 px-3">Output Outlets</th>
-              <th className="w-[95px] py-3 px-3">Battery</th>
-              <th className="w-[115px] py-3 pl-3 pr-4 text-right">
+              <th className="w-[12%] py-2.5 px-2">Input / Plug</th>
+              <th className="w-[14%] py-2.5 px-2">Output Outlets</th>
+              <th className="w-[8%] py-2.5 px-2">Battery</th>
+              <th className="w-[10%] py-2.5 pl-2 pr-3 text-right">
                 <button
                   type="button"
                   onClick={() => onSort('lastVerified')}
-                  className="inline-flex items-center justify-end gap-1.5 hover:text-slate-900 cursor-pointer ml-auto"
+                  className="inline-flex items-center justify-end gap-1 hover:text-slate-900 cursor-pointer ml-auto"
                 >
                   <span>Verified</span>
                   {renderSortIcon('lastVerified')}
@@ -120,7 +120,7 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-200 text-sm">
+          <tbody className="divide-y divide-slate-200 text-xs sm:text-[13px]">
             {models.map((ups) => {
               const isSelected = compareIds.includes(ups.id);
               const compareDisabled = !isSelected && compareIds.length >= 4;
@@ -132,7 +132,7 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({
                     isSelected ? 'bg-sky-50/50' : 'bg-white'
                   }`}
                 >
-                  <td className="py-3 pl-4 pr-2 text-center align-top">
+                  <td className="py-2.5 pl-3 pr-1.5 text-center align-top">
                     <input
                       type="checkbox"
                       checked={isSelected}
@@ -144,29 +144,29 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({
                           ? 'Maximum 4 models can be compared at once'
                           : 'Add to side-by-side comparison'
                       }
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-sky-700 accent-sky-700 disabled:opacity-40 cursor-pointer"
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-700 accent-sky-700 disabled:opacity-40 cursor-pointer"
                     />
                   </td>
 
-                  <td className="py-3 px-3 align-top">
+                  <td className="py-2.5 px-2 align-top">
                     <a
                       href={`/ups/${ups.slug}`}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigateModel(ups.slug);
                       }}
-                      className="font-semibold text-slate-900 hover:text-sky-700 transition-colors block leading-snug"
+                      className="font-semibold text-[13px] text-slate-900 hover:text-sky-700 transition-colors block leading-snug"
                     >
                       {ups.modelName}
                     </a>
-                    <div className="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                    <div className="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1 flex-wrap">
                       <span>{ups.brand}</span>
                       <span aria-hidden="true">·</span>
                       <span className="font-mono">{ups.sku}</span>
                     </div>
                   </td>
 
-                  <td className="py-3 px-3 align-top text-xs text-slate-700 leading-snug">
+                  <td className="py-2.5 px-2 align-top text-xs text-slate-700 leading-snug">
                     <span
                       className={
                         ups.topology === 'Online Double-Conversion'
@@ -178,57 +178,57 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({
                     </span>
                   </td>
 
-                  <td className="py-3 px-3 align-top text-right font-mono tabular-nums">
-                    <div className="text-sm font-semibold text-slate-900">
+                  <td className="py-2.5 px-2 align-top text-right font-mono tabular-nums">
+                    <div className="text-[13px] font-semibold text-slate-900 whitespace-nowrap">
                       {ups.capacityVA.toLocaleString()} VA
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-[11px] text-slate-500 whitespace-nowrap">
                       {ups.capacityWatts.toLocaleString()} W
                     </div>
                   </td>
 
-                  <td className="py-3 px-3 align-top text-xs text-slate-700 font-mono tabular-nums">
-                    <div className="font-medium text-slate-900">
+                  <td className="py-2.5 px-2 align-top text-xs text-slate-700 font-mono tabular-nums">
+                    <div className="font-medium text-slate-900 leading-snug">
                       {ups.rackHeightLabel}
                     </div>
-                    <div className="text-slate-500 mt-0.5">{ups.depthInches}" D</div>
+                    <div className="text-[11px] text-slate-500 mt-0.5">{ups.depthInches}" D</div>
                   </td>
 
-                  <td className="py-3 px-3 align-top text-xs text-slate-700">
-                    <div className="font-mono tabular-nums font-medium text-slate-900">
+                  <td className="py-2.5 px-2 align-top text-xs text-slate-700">
+                    <div className="font-mono tabular-nums font-medium text-slate-900 leading-snug">
                       {ups.inputVoltage}
                     </div>
-                    <div className="text-slate-500 mt-0.5 truncate" title={ups.inputPlugType}>
+                    <div className="text-[11px] text-slate-500 mt-0.5 truncate" title={ups.inputPlugType}>
                       {ups.inputPlugType}
                     </div>
                   </td>
 
-                  <td className="py-3 px-3 align-top text-xs text-slate-700 leading-snug">
+                  <td className="py-2.5 px-2 align-top text-xs text-slate-700 leading-snug">
                     {ups.outputOutlets}
                   </td>
 
-                  <td className="py-3 px-3 align-top text-xs">
+                  <td className="py-2.5 px-2 align-top text-xs">
                     <span
                       className={
                         ups.batteryType === 'Lithium-Ion'
-                          ? 'font-semibold text-sky-800'
-                          : 'text-slate-700'
+                          ? 'font-semibold text-sky-800 whitespace-nowrap'
+                          : 'text-slate-700 whitespace-nowrap'
                       }
                     >
                       {ups.batteryType}
                     </span>
                   </td>
 
-                  <td className="py-3 pl-3 pr-4 align-top text-right text-xs">
-                    <div className="font-mono tabular-nums text-slate-600">
+                  <td className="py-2.5 pl-2 pr-3 align-top text-right text-xs">
+                    <div className="font-mono tabular-nums text-[11px] text-slate-600 whitespace-nowrap">
                       {ups.lastVerified}
                     </div>
-                    <div className="mt-1 flex items-center justify-end gap-2.5">
+                    <div className="mt-1 flex items-center justify-end gap-2">
                       <a
                         href={ups.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 text-slate-500 hover:text-sky-700"
+                        className="inline-flex items-center gap-0.5 text-[11px] text-slate-500 hover:text-sky-700"
                         title="Official manufacturer specification page"
                       >
                         <span>Spec</span>
@@ -237,7 +237,7 @@ export const CatalogTable: React.FC<CatalogTableProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenQuote([`${ups.modelName} (${ups.sku})`])}
-                        className="text-sky-700 hover:text-sky-800 font-medium cursor-pointer"
+                        className="text-[11px] text-sky-700 hover:text-sky-900 font-semibold cursor-pointer"
                       >
                         Quote
                       </button>

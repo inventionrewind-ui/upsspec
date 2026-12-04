@@ -479,7 +479,7 @@ export default function App() {
         </section>
 
         {/* Sidebar + Table Workspace */}
-        <div className="mt-6 flex flex-col lg:flex-row items-start gap-6">
+        <div className="mt-6 flex flex-col lg:flex-row items-start gap-5">
           <FilterSidebar
             allModels={models}
             filters={filters}
@@ -507,17 +507,19 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                {compareIds.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => navigate('/compare')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sky-800 bg-sky-50 border border-sky-200 hover:bg-sky-100 rounded-md transition-colors whitespace-nowrap cursor-pointer tabular-nums"
-                  >
-                    <GitCompare className="w-3.5 h-3.5" />
-                    Compare Selected ({compareIds.length})
-                  </button>
-                )}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate('/compare')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
+                    compareIds.length > 0
+                      ? 'text-sky-800 bg-sky-50 border-sky-300 hover:bg-sky-100'
+                      : 'text-slate-600 bg-white border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <GitCompare className="w-3.5 h-3.5" />
+                  Compare Selected ({compareIds.length})
+                </button>
 
                 <button
                   type="button"
@@ -527,6 +529,22 @@ export default function App() {
                 >
                   <Download className="w-3.5 h-3.5" />
                   Export CSV
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    openQuoteModal(
+                      compareIds.length > 0
+                        ? models
+                            .filter((m) => compareIds.includes(m.id))
+                            .map((m) => `${m.modelName} (${m.sku})`)
+                        : []
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-sky-700 hover:bg-sky-800 rounded-md transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Get a Quote
                 </button>
               </div>
             </div>

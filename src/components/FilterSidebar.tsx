@@ -331,9 +331,9 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
       {/* Desktop Sticky Sidebar */}
       <aside
         aria-label="Specification filters"
-        className="hidden lg:block w-[272px] shrink-0"
+        className="hidden lg:block w-[252px] shrink-0"
       >
-        <div className="sticky top-24 bg-slate-50/70 border border-slate-200 rounded-lg p-5">
+        <div className="sticky top-24 bg-slate-50/70 border border-slate-200 rounded-lg p-4">
           {sidebarContent}
         </div>
       </aside>
